@@ -203,3 +203,42 @@ rabbitmqctl list_channels 命令常用的可选参数有
 
 
 
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+插件管理命令
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+插件管理命令需要借助 rabbitmq-plugins 工具
+
+    •  rabbitmq-plugins list [option...]         显示插件的使用清单
+    •  rabbitmq-plugins enable plugin ...        启用插件 (增量模式)
+    •  rabbitmq-plugins set plugin ...           启用插件 (覆盖模式: 停用全部插件, 然后按照 plugin ... 清单逐个启用插件)
+    •  rabbitmq-plugins disable plugin ...       停用插件
+
+    ┌────────────────────────────────────────────┬─────────────────────────────────────────────────────────────────
+    │ RabbitMQ Plugin                            │ Describe
+    ├────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────
+    │ rabbitmq_management                        │ 启动 WEB      控制台, 默认监听 15672 端口, 附带 Restful API 接口
+    │ rabbitmq_prometheus                        │ 对接 Grafana  控制台, 默认监听 15692 端口
+    │ rabbitmq_mqtt                              │ 支持 MQTT     协议, 默认监听 1883 端口
+    │ rabbitmq_stomp                             │ 支持 STOMP    协议, 默认监听 61613 端口
+    │ rabbitmq_auth_backend_ldap                 │ 对接 LDAP     统一认证服务
+    │ rabbitmq_auth_backend_oauth2               │ 使用 OAuth2.0 制作 Token 文件供客户端使用
+    └────────────────────────────────────────────┴─────────────────────────────────────────────────────────────────
+
+rabbitmq-plugins list [option...]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+rabbitmq-plugins list 命令显示插件的使用清单
+rabbitmq-plugins list 命令常用的可选选项有
+::  -E                                           展示显式启用的插件清单
+::  -e                                           展示显式启用和隐式启用的插件清单
+::  -v                                           展示全量的插件清单
+
+""""""""" 演示插件管理命令
+[root ~]# rabbitmq-plugins enable rabbitmq_management
+[root ~]# rabbitmq-plugins list -e
+   [E *]  rabbitmq_management                    3.9.16
+   [e *]  rabbitmq_management_agent              3.9.16
+   [e *]  rabbitmq_web_dispatch                  3.9.16
+--------------------------------------------------------------------------------------------------------------------- ✻
+
+
+
