@@ -14,10 +14,18 @@ RabbitMQ 软件的主机配置
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 RabbitMQ 软件受主机的内核参数的影响, 这些内核参数登记在下述配置文件:
 
+    •  名称记录文件 /etc/hosts (RabbitMQ 软件使用主机名识别节点, 确保名称记录文件的数据同主机名称保持一致)
     •  资源限制文件 /etc/security/limits.conf
     •  资源限制文件 /etc/security/limits.d/20-nproc.conf (优先级高于 /etc/security/limits.conf 资源限制文件)
     •  内核参数文件 /etc/sysctl.conf
     •  启动参数文件 /etc/default/grub (永久关闭透明大页的启动参数 transparent_hugepage=never)
+
+名称记录文件 /etc/hosts
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+172.16.0.100  spring.season.com
+172.16.0.101  summer.season.com
+172.16.0.102  autumn.season.com
+172.16.0.103  winter.season.com
 
 资源限制文件 /etc/security/limits.conf
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -111,7 +119,8 @@ RabbitMQ 软件若使用 RPM 包直接安装, 可以得到下述文件
 │ Path                                           │ F/D │ Comment
 ├────────────────────────────────────────────────┼─────┼───────────────────────────────────────────────────────────────
 │ /etc/rabbitmq                                  │  D  │ 配置目录
-│ /etc/rabbitmq/rabbitmq.conf                    │  F  │ 配置文件
+│ /etc/rabbitmq/rabbitmq-env.conf                │  F  │ 环境配置文件
+│ /etc/rabbitmq/rabbitmq.conf                    │  F  │ 软件配置文件
 │ /etc/logrotate.d/rabbitmq-server               │  F  │ 日志滚动配置文件
 │ /usr/lib/rabbitmq                              │  D  │ 安装目录
 │ /usr/lib/systemd/system/rabbitmq-server.ser... │  F  │ 服务单元管理文件
@@ -129,8 +138,9 @@ RabbitMQ 软件若使用 RPM 包直接安装, 可以得到下述文件
 
 """"""""" 使用 RPM 包直接安装 RabbitMQ 软件
 [root ~]# rpm -ivh /srv/erlang-23.3.4.18-1.el7.x86_64.rpm
-[root ~]# rpm -ivh rabbitmq-server-3.9.16-1.el7.noarch.rpm
+[root ~]# rpm -ivh /srv/rabbitmq-server-3.9.16-1.el7.noarch.rpm
 [root ~]# rpm -qs  rabbitmq-server
+[root ~]# vim /etc/rabbitmq/rabbitmq-env.conf
 [root ~]# vim /etc/rabbitmq/rabbitmq.conf
 [root ~]# systemctl enable rabbitmq-server.service
 [root ~]# systemctl start  rabbitmq-server.service

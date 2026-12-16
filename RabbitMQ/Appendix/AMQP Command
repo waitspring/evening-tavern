@@ -39,6 +39,8 @@
                                                                     •  exchange_type = { fanout | direct | topic }
                                                                     •  passive = { true | false }
                                                                     •  durable = { true | false }
+                                                                    •  internal = { true | false }
+                                                                    •  auto_delete = { true | false }
                                                                     •  arguments = { ... }
     ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
     Exchange.Declare-OK           X              Broker         响应客户端创建指定交换器
@@ -66,7 +68,7 @@
                                                                     •  passive = { true | false }
                                                                     •  durable = { true | false }
                                                                     •  exclusive = { true | false }
-                                                                    •  auto-delete = { true | false }
+                                                                    •  auto_delete = { true | false }
                                                                     •  arguments = { ... }
     ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
     Queue.Declare-OK              X              Broker         响应客户端创建指定队列
@@ -100,8 +102,9 @@
     Basic.Consume                 X              Consumer       消费者请求订阅队列, 携带订阅参数:
                                                                     •  queue
                                                                     •  consumer_tag
-                                                                    •  auto_ack = { true | false }
+                                                                    •  no_ack = { true | false }
                                                                     •  exclusive = { true | false }
+                                                                    •  no_wait = { true | false }
     ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
     Basic.Consume-OK              X              Broker         消费者成功订阅队列, 标记下一条数据必然为业务消息
     ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌

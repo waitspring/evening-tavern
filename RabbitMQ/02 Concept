@@ -70,8 +70,15 @@ RabbitMQ 软件的基本架构
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-AMQP 命令
+AMQP 协议
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+AMQP 协议位于 ISO 网络通信七层协议的应用层 (最上层)
+AMQP 协议分为 Module, Session, Transport 三个细分协议层:
+
+    •  模型层 (    Module Layer ) 定义客户端命令, 例如 Exchange.Declare, Queue.Declare, ...
+    •  会话层 (   Session Layer ) 负责客户端与服务端之间的通信, 向其提供可靠的数据同步机制和错误处理
+    •  传输层 ( Transport Layer ) 复用信道对象传输二进制数据, 处理数据帧, 检测数据错误
+
 Exchange.Declare
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 客户端恳请服务端创建指定交换器, 携带交换器声明参数如下
@@ -80,7 +87,7 @@ Exchange.Declare
 ::  passive = { true | false }         [ false ] 是否使用被动模式执行命令 (被动模式: 交换器经检查不存在则报错)
 ::  durable = { true | false }         [ false ] 是否创建持久交换器 (持久交换器: 元数据被写入磁盘, 重启软件节点仍能保留交换器)
 ::  internal = { true | false }        [ false ] 是否创建内部交换器 (内部交换器: E2E 模式使用, 生产者禁止使用内部交换器)
-::  auto-delete = { true | false }     [ false ] 是否创建自删交换器 (自删交换器: 交换器没有生产者, 软件节点自动删除交换器)
+::  auto_delete = { true | false }     [ false ] 是否创建自删交换器 (自删交换器: 交换器没有生产者, 软件节点自动删除交换器)
 ::  arguments = { ... }                          设置交换器的扩展参数
 
 Exchange.Declare 交换器扩展参数有
@@ -93,7 +100,7 @@ Queue.Declare
 ::  passive = { true | false }         [ false ] 是否使用被动模式执行命令 (被动模式: 队列经检查不存在则报错)
 ::  durable = { true | false }         [ false ] 是否创建持久队列 (持久队列: 元数据被写入磁盘, 重启软件节点仍能保留队列)
 ::  exclusive = { true | false }       [ false ] 是否创建排他队列 (排他队列: 仅当前连接可用, 连接断开, 软件节点自动删除队列)
-::  auto-delete = { true | false }     [ false ] 是否创建自删队列 (自删队列: 队列没有消费者, 软件节点自动删除队列)
+::  auto_delete = { true | false }     [ false ] 是否创建自删队列 (自删队列: 队列没有消费者, 软件节点自动删除队列)
 ::  arguments = { ... }                          队列扩展参数
 
 Queue.Declare 队列扩展参数有
@@ -116,6 +123,16 @@ Basic.Publish
 ::  exchange = STR                               消息使用名称为 STR 字符串的交换器处理消息
 ::  routing_key = STR                            消息标签附带有 STR 字符串作为路由键
 ::  mandatory = { true | false }       [ false ] 消息投递失败时, 服务端是否原路向生产者回传消息
+                                                 生产者需要启动 ReturnListener 监听器接收交换器回退消息
+
+Basic.Consume
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+消费者订阅队列, 携带订阅参数如下
+::  queue = STR                                  消费者订阅 STR 名称的队列
+::  consumer_tag = STR                           消费者使用 STR 作为消费标签 (消费者在 RabbitMQ 软件的唯一标识符)
+::  no_ack = { true | false }          [ false ] 消费者是否使用 Basic.Ack, Basic.Nack 命令逐条向队列回调消息的消费回执
+::  exclusive = { true | false }       [ false ] 消费者是否使用独占订阅模式订阅队列
+::  no_wait = { true | false }         [ false ] 消费者是否省略 Basic.Consume.OK 命令步骤
 
 
 
